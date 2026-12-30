@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="24" viewBox="0 0 128 24">
+  <g fill="none" stroke-linecap="round">
+    <path stroke="#bf8521" stroke-width="1.15" opacity="0.36" d="M0 2 Q8 0 16 2 T32 2 T48 2 T64 2 T80 2 T96 2 T112 2 T128 2"/>
+    <path stroke="#bf8521" stroke-width="1.1" opacity="0.32" d="M0 5 Q8 3 16 5 T32 5 T48 5 T64 5 T80 5 T96 5 T112 5 T128 5"/>
+    <path stroke="#a67318" stroke-width="1.05" opacity="0.3" d="M0 8 Q8 6 16 8 T32 8 T48 8 T64 8 T80 8 T96 8 T112 8 T128 8"/>
+    <path stroke="#a67318" stroke-width="1" opacity="0.28" d="M0 11 Q8 9 16 11 T32 11 T48 11 T64 11 T80 11 T96 11 T112 11 T128 11"/>
+    <path stroke="#c9a86a" stroke-width="1" opacity="0.26" d="M0 14 Q8 12 16 14 T32 14 T48 14 T64 14 T80 14 T96 14 T112 14 T128 14"/>
+    <path stroke="#bf8521" stroke-width="1" opacity="0.24" d="M0 17 Q8 15 16 17 T32 17 T48 17 T64 17 T80 17 T96 17 T112 17 T128 17"/>
+    <path stroke="#a67318" stroke-width="0.95" opacity="0.22" d="M0 20 Q8 18 16 20 T32 20 T48 20 T64 20 T80 20 T96 20 T112 20 T128 20"/>
+    <path stroke="#c9a86a" stroke-width="0.9" opacity="0.2" d="M0 23 Q8 21 16 23 T32 23 T48 23 T64 23 T80 23 T96 23 T112 23 T128 23"/>
+  </g>
+</svg>

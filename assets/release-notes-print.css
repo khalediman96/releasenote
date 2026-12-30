@@ -1,0 +1,386 @@
+/* PDF / print layout for full release notes */
+
+/* Continuous full PDF export (one tall page; width matches 720px doc) */
+@page {
+  size: 720px auto;
+  margin: 0;
+}
+
+.rn-body--print {
+  --rn-pdf-page-margin-top: 24px;
+  --rn-pdf-page-margin-bottom: 16px;
+  --rn-pdf-pack-gap: 14px;
+  padding: 0;
+  background: #ffffff;
+}
+
+.rn-body--print .rn-spiral-binding,
+.rn-doc--full .rn-spiral-binding {
+  display: none !important;
+}
+
+.rn-body--print .rn-doc {
+  margin: 0;
+  border: none;
+  border-radius: var(--rn-radius-doc);
+  box-shadow: none;
+  width: 720px;
+  max-width: 720px;
+  overflow: hidden;
+}
+
+.rn-body--print .rn-doc.rn-doc--multi-month {
+  overflow: hidden;
+}
+
+.rn-doc--multi-month .rn-month-chapter {
+  overflow: visible;
+}
+
+.rn-doc--multi-month .rn-month-chapter--new-page:not(:first-child)::before {
+  content: "";
+  display: block;
+  height: 0;
+  break-before: page;
+  page-break-before: always;
+}
+
+/* First sector card stays on the same sheet as the month header when possible */
+.rn-doc--multi-month
+  .rn-month-chapter
+  > .rn-main
+  > .rn-sector-pack:first-child:not(.rn-sector-pack--continued) {
+  break-before: avoid;
+  page-break-before: avoid;
+}
+
+.rn-doc--multi-month .rn-month-chapter--new-page > .rn-header {
+  break-before: avoid;
+  page-break-before: avoid;
+}
+
+.rn-doc--multi-month .rn-month-chapter > .rn-header {
+  position: relative;
+  overflow: hidden;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* Keep sector lists on the same sheet as the month header (avoid named-page split). */
+.rn-doc--multi-month .rn-month-chapter > .rn-main {
+  break-before: avoid;
+  page-break-before: avoid;
+}
+
+.rn-doc--full .rn-list__item {
+  margin-bottom: 12px;
+}
+
+.rn-doc--full .rn-main {
+  padding-bottom: 20px;
+  display: block;
+}
+
+.rn-doc--full .rn-header {
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.rn-doc--full .rn-month-chapter > .rn-header {
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+/* Each sector (or PDF split fragment) is one enclosed card — no mid-card page breaks. */
+.rn-doc--full .rn-sector {
+  overflow: hidden;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.rn-doc--full .rn-sector-pack {
+  break-inside: auto;
+  page-break-inside: auto;
+}
+
+/* Whole sector that fits one page should not split across sheets */
+.rn-doc--full .rn-sector-pack:not(.rn-sector-pack--continued) {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* Keep sector head + first rows on one fragmentation unit in Chromium print */
+.rn-doc--full .rn-sector-pack:not(.rn-sector-pack--continued) > .rn-sector {
+  display: flow-root;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.rn-doc--full .rn-main > .rn-sector-pack + .rn-sector-pack {
+  margin-top: var(--rn-pdf-pack-gap, 14px);
+}
+
+/* First pack on a new sheet — @page provides top margin; no stacked sibling gap */
+.rn-doc--full .rn-main > .rn-sector-pack + .rn-sector-pack.rn-sector-pack--page-content-start {
+  margin-top: 0;
+}
+
+/* Continuation slice on the same sheet — flush with the header chunk */
+.rn-doc--full
+  .rn-main
+  > .rn-sector-pack
+  + .rn-sector-pack.rn-sector-pack--continued {
+  margin-top: 0;
+}
+
+.rn-doc--full .rn-sector__head {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  break-after: avoid;
+  page-break-after: avoid;
+  background: #ffffff;
+}
+
+.rn-doc--full .rn-sector__title {
+  background: linear-gradient(
+    180deg,
+    var(--rn-surface-header) 0%,
+    var(--rn-surface-header-end) 100%
+  );
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.rn-doc--full .rn-sector__subheader {
+  background: linear-gradient(
+    180deg,
+    var(--rn-surface-sub) 0%,
+    var(--rn-surface-sub-end) 100%
+  );
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.rn-doc--full .rn-sector__title::before,
+.rn-doc--full .rn-sector__title::after,
+.rn-doc--full .rn-sector__subheader::before,
+.rn-doc--full .rn-sector__subheader::after,
+.rn-doc--full .rn-header__meta::before,
+.rn-doc--full .rn-header__meta::after {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.rn-doc--full .rn-sector__body {
+  break-before: avoid;
+  page-break-before: avoid;
+  background: #ffffff;
+}
+
+/* PDF continuation slice: list only, no sector title or “Delivered Highlights” row */
+.rn-doc--full .rn-sector.rn-sector--continued .rn-sector__body {
+  break-before: auto;
+  page-break-before: auto;
+}
+
+/* Each continuation pack must fit one sheet — no internal page breaks */
+.rn-doc--full .rn-sector-pack.rn-sector-pack--continued {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.rn-doc--full .rn-sector-pack.rn-sector-pack--continued .rn-sector.rn-sector--continued {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.rn-doc--full .rn-sector__col {
+  background: #ffffff;
+}
+
+.rn-doc--full .rn-list__item {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.rn-doc--full .rn-sector-pack.rn-sector-pack--page-start {
+  break-before: page;
+  page-break-before: always;
+}
+
+.rn-doc--full .rn-sector.rn-sector--page-start {
+  break-before: avoid;
+  page-break-before: avoid;
+}
+
+/* Spacer when a pack starts at the top of a continuation PDF page */
+.rn-doc--full .rn-sector__top-gutter {
+  height: 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+/* Top gutter when any pack starts at the top of a new sheet (lead or continuation) */
+.rn-doc--full
+  .rn-sector-pack.rn-sector-pack--page-content-start
+  > .rn-sector__top-gutter,
+.rn-doc--full .rn-sector-pack.rn-sector-pack--page-start > .rn-sector__top-gutter {
+  height: var(--rn-pdf-page-margin-top, 24px);
+}
+
+/* Opening sheet of each release: no stacked gutter on the first table block */
+.rn-doc--full
+  .rn-month-chapter
+  > .rn-main
+  > .rn-sector-pack:first-child
+  > .rn-sector__top-gutter {
+  height: 0 !important;
+}
+
+/* Lead slice on the previous page when overflow continues on a new sheet — full rounded card */
+.rn-doc--full .rn-sector-pack.rn-sector-pack--lead-sheet-split > .rn-sector {
+  border: 1px solid #dcd6cb;
+  border-radius: var(--rn-radius-sector);
+  overflow: hidden;
+  background: #ffffff;
+}
+
+/* Lead sector starting at the top of a new sheet (e.g. July IT) */
+.rn-doc--full
+  .rn-sector-pack.rn-sector-pack--page-content-start:not(.rn-sector-pack--continued)
+  > .rn-sector {
+  border: 1px solid #dcd6cb;
+  border-radius: var(--rn-radius-sector);
+  overflow: hidden;
+  background: #ffffff;
+}
+
+/* Continuation on a new sheet — full rounded card */
+.rn-doc--full
+  .rn-sector-pack.rn-sector-pack--continued.rn-sector-pack--page-content-start
+  .rn-sector.rn-sector--continued {
+  border: 1px solid #dcd6cb;
+  border-radius: var(--rn-radius-sector);
+  overflow: hidden;
+  background: #ffffff;
+}
+
+/* Same-sheet continuation — joined below the lead card; only bottom corners on the card */
+.rn-doc--full
+  .rn-main
+  > .rn-sector-pack
+  + .rn-sector-pack.rn-sector-pack--continued:not(.rn-sector-pack--page-content-start)
+  .rn-sector.rn-sector--continued {
+  border: 1px solid #dcd6cb;
+  border-top: none;
+  border-radius: 0 0 var(--rn-radius-sector) var(--rn-radius-sector);
+  overflow: hidden;
+  background: #ffffff;
+}
+
+/* Rows stay square inside one enclosed sector card (radius on .rn-sector only) */
+.rn-doc--full .rn-sector .rn-list__item {
+  border-radius: 0;
+}
+
+.rn-doc--full .rn-sector-pack .rn-sector {
+  break-before: avoid;
+  page-break-before: avoid;
+}
+
+@media print {
+  body {
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  .rn-doc {
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .rn-body--print .rn-doc {
+    border-radius: var(--rn-radius-doc);
+  }
+
+}
+
+/* --- Single continuous PDF (screen / scroll; not fixed 1020px sheets) --- */
+.rn-body--continuous-pdf {
+  --rn-pdf-pack-gap: 14px;
+}
+
+.rn-body--continuous-pdf .rn-doc.rn-doc--multi-month,
+.rn-body--continuous-pdf .rn-body--print .rn-doc {
+  overflow: visible;
+}
+
+.rn-body--continuous-pdf
+  .rn-doc--multi-month
+  .rn-month-chapter--new-page:not(:first-child) {
+  margin-top: 28px;
+}
+
+.rn-body--continuous-pdf
+  .rn-doc--multi-month
+  .rn-month-chapter--new-page:not(:first-child)::before {
+  content: none;
+  display: none;
+  break-before: auto;
+  page-break-before: auto;
+}
+
+.rn-body--continuous-pdf .rn-doc--full .rn-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rn-pdf-pack-gap, 14px);
+  padding-bottom: 24px;
+}
+
+.rn-body--continuous-pdf
+  .rn-doc--full
+  .rn-main
+  > .rn-sector-pack
+  + .rn-sector-pack {
+  margin-top: 0;
+}
+
+.rn-body--continuous-pdf .rn-doc--full .rn-sector__top-gutter {
+  display: none;
+  height: 0 !important;
+}
+
+.rn-body--continuous-pdf .rn-doc--full .rn-sector,
+.rn-body--continuous-pdf .rn-doc--full .rn-sector-pack,
+.rn-body--continuous-pdf .rn-doc--full .rn-sector-pack > .rn-sector,
+.rn-body--continuous-pdf .rn-doc--full .rn-sector__head,
+.rn-body--continuous-pdf .rn-doc--full .rn-sector__body,
+.rn-body--continuous-pdf .rn-doc--full .rn-list__item,
+.rn-body--continuous-pdf .rn-doc--multi-month .rn-month-chapter > .rn-header,
+.rn-body--continuous-pdf .rn-doc--multi-month .rn-month-chapter > .rn-main,
+.rn-body--continuous-pdf .rn-doc--full .rn-header,
+.rn-body--continuous-pdf .rn-doc--full .rn-month-chapter > .rn-header {
+  break-before: auto;
+  break-after: auto;
+  break-inside: auto;
+  page-break-before: auto;
+  page-break-after: auto;
+  page-break-inside: auto;
+}
+
+.rn-body--continuous-pdf
+  .rn-doc--full
+  .rn-sector-pack.rn-sector-pack--continued
+  .rn-sector.rn-sector--continued {
+  border: 1px solid #dcd6cb;
+  border-radius: var(--rn-radius-sector);
+  border-top: 1px solid #dcd6cb;
+}
+
+.rn-body--continuous-pdf .rn-doc--full .rn-sector .rn-list__item {
+  border-radius: 0;
+}
