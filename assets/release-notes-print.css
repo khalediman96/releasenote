@@ -200,6 +200,19 @@
   background: #ffffff;
 }
 
+.rn-doc--full .rn-list-row__cell,
+.rn-sector__body--paired .rn-list-row__cell {
+  background: #ffffff;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.rn-doc--full .rn-list-row,
+.rn-sector__body--paired .rn-list-row {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
 .rn-doc--full .rn-list__item {
   break-inside: avoid;
   page-break-inside: avoid;
@@ -359,6 +372,7 @@
 .rn-body--continuous-pdf .rn-doc--full .rn-sector-pack > .rn-sector,
 .rn-body--continuous-pdf .rn-doc--full .rn-sector__head,
 .rn-body--continuous-pdf .rn-doc--full .rn-sector__body,
+.rn-body--continuous-pdf .rn-doc--full .rn-list-row,
 .rn-body--continuous-pdf .rn-doc--full .rn-list__item,
 .rn-body--continuous-pdf .rn-doc--multi-month .rn-month-chapter > .rn-header,
 .rn-body--continuous-pdf .rn-doc--multi-month .rn-month-chapter > .rn-main,
@@ -383,4 +397,9 @@
 
 .rn-body--continuous-pdf .rn-doc--full .rn-sector .rn-list__item {
   border-radius: 0;
+}
+
+.rn-body--continuous-pdf .rn-doc--full .rn-list-row {
+  break-inside: auto;
+  page-break-inside: auto;
 }
